@@ -16,6 +16,25 @@
 
 This project provides a clear and concise example of how to fetch content from a website using the [Requests](https://pypi.org/project/requests/) module and then parse it using [BeautifulSoup](https://pypi.org/project/beautifulsoup4/).
 
+- [What is Beautiful Soup?](#what-is-beautiful-soup)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Beautiful Soup?
+
+[Beautiful Soup](https://pypi.org/project/beautifulsoup4/) is a Python library for pulling
+data out of HTML and XML. It takes a document — however malformed — builds a parse tree, and
+gives you `find` and `find_all` to search that tree by tag, class, id or any attribute.
+
+It does not fetch anything. That is the division of labour this project demonstrates:
+[Requests](https://pypi.org/project/requests/) retrieves the page, Beautiful Soup turns it into
+a structure you can query, and pandas writes the result to CSV. For pages that build their
+content with JavaScript, or for collection at volume, the fetching step is where a managed
+service such as [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877) replaces `requests`.
+
 ## Setting Up
 
 To run this example you will need Python 3. We recommend [setting up a virtual environment](https://docs.python.org/3/library/venv.html)
@@ -177,3 +196,54 @@ Soumission
 The newly created file now contains all the book titles from the web page.
 
 The final version of the script can be found [here](src/save.py)
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Fetching a page | `requests` against a target, and checking the response before parsing it |
+| Building the soup | Handing the response body to Beautiful Soup and choosing a parser |
+| Finding elements | `find` and `find_all` by tag, class and attribute |
+| Extracting text | Pulling clean strings out of matched elements rather than raw markup |
+| Structuring results | Rows assembled into a list of records ready for a DataFrame |
+| Saving to CSV | pandas writing the parsed data to a file you can open elsewhere |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Which parser should I use?
+
+`html.parser` ships with Python and is used in the examples. `lxml` is faster and more forgiving on broken markup — see the [lxml tutorial](https://github.com/oxylabs/lxml-tutorial) — and `html5lib` parses the way a browser does, at a cost in speed.
+
+### What is the difference between `find` and `find_all`?
+
+`find` returns the first match or `None`; `find_all` returns a list of every match. Calling `.text` on the result of `find_all` is a common error — iterate the list first.
+
+### Why does my scraped page not contain the data I see in the browser?
+
+Because the browser ran JavaScript and `requests` did not. Either drive a real browser, or have [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877) render the page and return the finished HTML for Beautiful Soup to parse.
+
+### How do I select by CSS selector instead?
+
+`soup.select('div.price > span')` takes a CSS selector and returns a list, which is often shorter than the equivalent chain of `find` calls.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877) — managed fetching and rendering, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877)
+- [Beautiful Soup parsing tutorial](https://github.com/oxylabs/beautiful-soup-parsing-tutorial)
+- [lxml tutorial](https://github.com/oxylabs/lxml-tutorial) — the faster parser, with XPath
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-data-parsing-beautiful-soup&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
